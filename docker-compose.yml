@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  # Veritabanımız (Port 5433 olarak güncellendi)
+  db:
+    image: postgres:15
+    container_name: snaplink-db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: snaplinkdb
+    ports:
+      - "5433:5432" # Dışarıdan 5433 ile bağlanacağız, konteyner içinde 5432 çalışacak.
+
+  # Önbellek (Işık hızıyla yönlendirme için)
+  cache:
+    image: redis:alpine
+    container_name: snaplink-redis
+    ports:
+      - "6379:6379"
